@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Practise listening and speaking with MIzou</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+/* ===== NỀN TRI THỨC ===== */
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:
+      linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)),
+      url("https://raw.githubusercontent.com/kayypro4-dev/nenrobot/main/ChatGPT%20Image%20Jan%207%2C%202026%2C%2003_07_43%20PM.png");
+    background-size:cover;
+    background-position:contain;
+    background-attachment:fixed;
+    color:#1e293b;
+}
+
+/* ===== HEADER ===== */
+header{
+    text-align:center;
+    padding:40px 20px 20px;
+}
+header h1{
+    font-size:42px;
+    font-weight:800;
+    background:linear-gradient(90deg,#2563eb,#9333ea);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+header p{
+    max-width:820px;
+    margin:auto;
+    font-size:17px;
+}
+
+/* ===== GRID ===== */
+.grid{
+    max-width:1150px;
+    margin:30px auto 60px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:44px;
+}
+
+/* ===== ROBOT ===== */
+.robot{
+    position:relative;
+    text-align:center;
+}
+
+/* robot to hơn */
+.robot img{
+    width:400px;              /* TO HƠN */
+    max-width:100%;
+}
+
+/* ===== BỤNG ROBOT ===== */
+.belly{
+    position:absolute;
+    top:170px;
+    left:53%;
+    transform:translateX(-50%);
+    width:90px;              /* viền */
+    height:90px;
+    background:rgba(255,255,255,0.97);
+    border-radius:8px;
+    padding:1px;              /* padding NHỎ */
+    box-shadow:0 10px 22px rgba(0,0,0,0.22);
+}
+
+/* ===== QR (GIỮ SIZE – VIỀN TRẮNG NHỎ) ===== */
+.qr{
+    width:65px;               /* QR vừa */
+    height:65px;
+    margin:1px auto 1px;      /* viền trắng NHỎ */
+}
+
+/* link trong bụng */
+.belly a{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:#2563eb;
+    text-decoration:none;
+    word-break:break-word;
+}
+
+/* unit */
+.robot h3{
+    margin-top:12px;
+    color:#1e40af;
+    font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 Practise listening and speaking with MIzou</h1>
+    <p>Ứng dụng AI hỗ trợ học sinh lớp 8 rèn luyện cùng chatbot Mizou Tiếng Anh</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const robotImg =
+"https://raw.githubusercontent.com/kayypro4-dev/robotgays/main/ChatGPT%20Image%20Jan%207%2C%202026%2C%2002_55_52%20PM.png";
+
+const units = [
+["Unit 1","https://mizou.com/login-thread?ID=BfXkK6EbSyAR17uAL7Thcfu30uCVro-pS7eXtf0-nzc-110332"],
+["Unit 2","https://mizou.com/login-thread?ID=ijduSogoMNoFh3ap5gvgfTxScJrNro6cj6c9N9Sjl8E-110346"],
+["Unit 3","https://mizou.com/login-thread?ID=8-HgVRMouUUvebKZr668mgNKGsctNldU11VV0YqesBE-110341"],
+["Unit 4","https://mizou.com/login-thread?ID=0G-oMz2oBZsbEI89QRrB2A6RoVyroB4HRvlaS6t8u6M-110345"],
+["Unit 5","https://mizou.com/login-thread?ID=e3Emla9XvuSGIit2fbWOfo2CoBmMCZm4Az9J020-ojk-108852"],
+["Unit 6","https://mizou.com/login-thread?ID=glHMB2jr25hBrLmLCnWJYbMsFg0ibXB8asXyhYB56WU-110347"],
+["Unit 7","https://mizou.com/login-thread?ID=6eyxillwobTyGlKvMWEtyVg2FQ0x_kfTaPhFA54Qf80-110349"],
+["Unit 8","https://mizou.com/login-thread?ID=zjmRjJ3x6SqjCyjl9qWu2k-k-OXqKPZJuEhTNlp9dHk-110352"],
+["Unit 9","https://mizou.com/login-thread?ID=M-teJC134tVsOrBAF2_LC0cIO66D6MG6XIK7M6WHn5k-110354"],
+["Unit 10","https://mizou.com/login-thread?ID=nXoM_g7QsTyhI3dt4GGGlw0MtmVE5WuE8yl7VJPYtWE-110355"],
+["Unit 11","https://mizou.com/login-thread?ID=2UUGRwuBef3ltPRoAgyaR6ifC4nod2YKjva_JtPzxVg-110357"],
+["Unit 12","https://mizou.com/login-thread?ID=_NeYcrVzudm63t2_hx3xZspyQ4r1tCsX0b7kGbSfaeo-110362"]
+];
+
+const grid=document.getElementById("grid");
+
+units.forEach((u,i)=>{
+    const r=document.createElement("div");
+    r.className="robot";
+
+    r.innerHTML=`
+        <img src="${robotImg}">
+        <div class="belly">
+            <div class="qr" id="qr${i}"></div>
+            <a href="${u[1]}" target="_blank">▶ Xem bài tập</a>
+        </div>
+        <h3>${u[0]}</h3>
+    `;
+
+    grid.appendChild(r);
+
+    new QRCode(document.getElementById("qr"+i),{
+        text:u[1],
+        width:90,
+        height:90
+    });
+});
+</script>
+
+</body>
+</html>
+
